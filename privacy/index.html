@@ -33,27 +33,29 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
 <header class="top"><div class="wrap"><a class="brand" href="../"><img src="../assets/logo.svg" alt=""><span>Stone Flower Studio</span></a>
 <nav><a href="../">Home</a><a href="../vspomnit/">Vspomnit</a><a href="../privacy/" class=on>Privacy</a><a href="../support/">Support</a></nav><a class="lang" href="../ru/privacy/">Русский</a></div></header>
 
-<main class="wrap doc"><h1>Privacy policy</h1><p class="muted">Vspomnit app · Stone Flower Studio · updated December 4, 2026</p>
+<main class="wrap doc"><h1>Privacy policy</h1><p class="muted">Vspomnit app · Stone Flower Studio · updated December 5, 2026</p>
 <p>We built Vspomnit so that your notes stay yours. This policy explains, in plain words, what the app keeps on your phone, what it sends to us, and why.</p>
 <h2>1. Who we are</h2><p>Stone Flower Studio is an independent developer. Contact: <a href="mailto:troshkindv61@gmail.com">troshkindv61@gmail.com</a>.</p>
 <h2>2. Your notes stay on your phone</h2><ul class="feat">
-<li>Notes, photos, audio recordings, sections and reminders are stored only on your device. There is no account and no cloud sync.</li>
-<li>A backup is a file that you create and keep where you choose. We never receive it.</li>
+<li>Notes, tasks, photos, drawings, audio recordings, sections and reminders are stored only on your device. There is no account and no cloud sync.</li>
+<li>Hidden notes open with your phone’s fingerprint or PIN (checked by Android) or your own code, which is kept on the phone only as a hash.</li>
+<li>A backup is a file that you create and keep where you choose. We never receive it. The app is excluded from Android’s automatic cloud backup; moving to a new phone with the system’s phone-to-phone transfer copies the data directly between your phones.</li>
 <li>Reminders, alarms and notifications work locally on your phone.</li></ul>
 <h2>3. Microphone and dictation</h2><p>Dictation uses your phone’s built-in speech recognition service (for example Google or your phone maker); its processing is governed by that provider’s policy. If you download an offline language, recognition happens entirely on your phone. We do not receive your voice.</p>
 <h2>4. What the app sends to our server</h2><p>Our server runs on Supabase (data centre in the European Union). Only the following is sent:</p><ul class="feat">
-<li><b>Update check</b> — about once a day the app downloads a small file with the latest version number and compares it on the phone. Nothing about you is sent.</li>
+<li><b>Update check</b> — when you open the app (at most once every 10 minutes) it downloads small files with the latest version number and the app’s settings and compares them on the phone. Nothing about you is sent.</li>
 <li><b>Anonymous statistics</b> (you can turn it off in Settings → Statistics) — a random installation ID, app version, phone brand and model, Android version and daily counts of actions (for example how many notes were created). Never the content of notes, titles or sections.</li>
 <li><b>Feedback</b> — only when you send it: your message, an optional screenshot, app version, phone model, Android version, phone language and the installation ID. A screenshot may show your notes — attach it only if you are fine with that. So that we can answer quickly, the developer gets a notification in Telegram with the app version, phone model and the first line of your message (Telegram handles it under its own policy).</li>
-<li><b>Offline language download</b> — a request for the speech model file.</li>
+<li><b>Offline language download</b> — only when you ask for it: a request for the speech model file from our server or, if it is unavailable, from the Vosk project site (alphacephei.com).</li>
 <li><b>Smart actions (PRO)</b> — only when you use one: the text you chose is sent through our server to the AI provider (OpenAI, USA) to get the result. We do not store your text. The result is kept for up to 10 minutes so it is not lost if the connection drops, and then deleted. We keep a technical record without content (action, size, tokens, cost, time) and an anonymous user ID to count limits. The provider processes the text under its own policy.</li></ul>
 <p>Like any internet service, our hosting technically processes your IP address to deliver requests; we do not store it in our records.</p>
 <h2>5. What we don’t do</h2><p>No ads. No trackers. We don’t sell or share your data for marketing.</p>
 <h2>6. How long we keep data</h2><p>Statistics and feedback are kept for up to 12 months, AI technical records — up to 24 months, then deleted or aggregated.</p>
 <h2>7. Your choices</h2><ul class="feat"><li>Turn off statistics in Settings → Statistics.</li><li>Don’t use feedback or smart actions — then nothing else is sent.</li>
 <li>Delete the app to delete all notes on the phone.</li><li>Ask us to delete server data: email us with the installation ID (Settings → Statistics). We’ll do it within 30 days.</li></ul>
-<h2>8. Children</h2><p>The app is not directed at children under 13, and we don’t knowingly collect their data.</p>
-<h2>9. Changes</h2><p>If this policy changes, we will update this page and the date above.</p>
+<h2>8. Permissions</h2><ul class="feat"><li>Microphone — only while you dictate or record audio.</li><li>Notifications, exact alarms and full-screen alarms — for reminders, including over the lock screen.</li><li>Start after reboot — to restore reminders.</li><li>Fingerprint — to open hidden notes.</li><li>Internet — for the items in section 4 only.</li><li>Installing apps — only in the version from our website, to install its updates; not in store versions.</li></ul>
+<h2>9. Children</h2><p>The app is not directed at children under 13, and we don’t knowingly collect their data.</p>
+<h2>10. Changes</h2><p>If this policy changes, we will update this page and the date above.</p>
 </main>
 <footer><div class="wrap"><span>© 2026 Stone Flower Studio. Thoughtful apps and games, crafted like stone.</span><span><a href="mailto:troshkindv61@gmail.com">troshkindv61@gmail.com</a></span></div></footer>
 </body></html>

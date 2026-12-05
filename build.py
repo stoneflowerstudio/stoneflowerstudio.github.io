@@ -4,8 +4,8 @@ Edit EMAIL / UPDATED below and run: python3 build.py  (writes the .html files ne
 import os
 
 EMAIL = "troshkindv61@gmail.com"          # публичная почта поддержки
-UPDATED_EN = "December 4, 2026"
-UPDATED_RU = "4 декабря 2026 г."
+UPDATED_EN = "December 5, 2026"
+UPDATED_RU = "5 декабря 2026 г."
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 CSS = """
@@ -141,23 +141,25 @@ page("en", "privacy", "Privacy policy — Vspomnit", """
 <p>We built Vspomnit so that your notes stay yours. This policy explains, in plain words, what the app keeps on your phone, what it sends to us, and why.</p>
 <h2>1. Who we are</h2><p>Stone Flower Studio is an independent developer. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>2. Your notes stay on your phone</h2><ul class="feat">
-<li>Notes, photos, audio recordings, sections and reminders are stored only on your device. There is no account and no cloud sync.</li>
-<li>A backup is a file that you create and keep where you choose. We never receive it.</li>
+<li>Notes, tasks, photos, drawings, audio recordings, sections and reminders are stored only on your device. There is no account and no cloud sync.</li>
+<li>Hidden notes open with your phone’s fingerprint or PIN (checked by Android) or your own code, which is kept on the phone only as a hash.</li>
+<li>A backup is a file that you create and keep where you choose. We never receive it. The app is excluded from Android’s automatic cloud backup; moving to a new phone with the system’s phone-to-phone transfer copies the data directly between your phones.</li>
 <li>Reminders, alarms and notifications work locally on your phone.</li></ul>
 <h2>3. Microphone and dictation</h2><p>Dictation uses your phone’s built-in speech recognition service (for example Google or your phone maker); its processing is governed by that provider’s policy. If you download an offline language, recognition happens entirely on your phone. We do not receive your voice.</p>
 <h2>4. What the app sends to our server</h2><p>Our server runs on Supabase (data centre in the European Union). Only the following is sent:</p><ul class="feat">
-<li><b>Update check</b> — about once a day the app downloads a small file with the latest version number and compares it on the phone. Nothing about you is sent.</li>
+<li><b>Update check</b> — when you open the app (at most once every 10 minutes) it downloads small files with the latest version number and the app’s settings and compares them on the phone. Nothing about you is sent.</li>
 <li><b>Anonymous statistics</b> (you can turn it off in Settings → Statistics) — a random installation ID, app version, phone brand and model, Android version and daily counts of actions (for example how many notes were created). Never the content of notes, titles or sections.</li>
 <li><b>Feedback</b> — only when you send it: your message, an optional screenshot, app version, phone model, Android version, phone language and the installation ID. A screenshot may show your notes — attach it only if you are fine with that. So that we can answer quickly, the developer gets a notification in Telegram with the app version, phone model and the first line of your message (Telegram handles it under its own policy).</li>
-<li><b>Offline language download</b> — a request for the speech model file.</li>
+<li><b>Offline language download</b> — only when you ask for it: a request for the speech model file from our server or, if it is unavailable, from the Vosk project site (alphacephei.com).</li>
 <li><b>Smart actions (PRO)</b> — only when you use one: the text you chose is sent through our server to the AI provider (OpenAI, USA) to get the result. We do not store your text. The result is kept for up to 10 minutes so it is not lost if the connection drops, and then deleted. We keep a technical record without content (action, size, tokens, cost, time) and an anonymous user ID to count limits. The provider processes the text under its own policy.</li></ul>
 <p>Like any internet service, our hosting technically processes your IP address to deliver requests; we do not store it in our records.</p>
 <h2>5. What we don’t do</h2><p>No ads. No trackers. We don’t sell or share your data for marketing.</p>
 <h2>6. How long we keep data</h2><p>Statistics and feedback are kept for up to 12 months, AI technical records — up to 24 months, then deleted or aggregated.</p>
 <h2>7. Your choices</h2><ul class="feat"><li>Turn off statistics in Settings → Statistics.</li><li>Don’t use feedback or smart actions — then nothing else is sent.</li>
 <li>Delete the app to delete all notes on the phone.</li><li>Ask us to delete server data: email us with the installation ID (Settings → Statistics). We’ll do it within 30 days.</li></ul>
-<h2>8. Children</h2><p>The app is not directed at children under 13, and we don’t knowingly collect their data.</p>
-<h2>9. Changes</h2><p>If this policy changes, we will update this page and the date above.</p>
+<h2>8. Permissions</h2><ul class="feat"><li>Microphone — only while you dictate or record audio.</li><li>Notifications, exact alarms and full-screen alarms — for reminders, including over the lock screen.</li><li>Start after reboot — to restore reminders.</li><li>Fingerprint — to open hidden notes.</li><li>Internet — for the items in section 4 only.</li><li>Installing apps — only in the version from our website, to install its updates; not in store versions.</li></ul>
+<h2>9. Children</h2><p>The app is not directed at children under 13, and we don’t knowingly collect their data.</p>
+<h2>10. Changes</h2><p>If this policy changes, we will update this page and the date above.</p>
 </main>""".replace("UPDATED_EN", UPDATED_EN), "Privacy policy of the Vspomnit app by Stone Flower Studio.")
 
 page("ru", "privacy", "Политика конфиденциальности — Вспомнить", """
@@ -165,15 +167,16 @@ page("ru", "privacy", "Политика конфиденциальности —
 <p>Мы делали «Вспомнить» так, чтобы ваши заметки оставались вашими. Здесь простыми словами написано, что приложение хранит на телефоне, что отправляет нам и зачем.</p>
 <h2>1. Кто мы</h2><p>Stone Flower Studio — независимый разработчик. Связь: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>2. Заметки остаются на телефоне</h2><ul class="feat">
-<li>Заметки, фото, аудиозаписи, разделы и напоминания хранятся только на вашем устройстве. Аккаунта и облачной синхронизации нет.</li>
-<li>Резервная копия — файл, который вы создаёте и храните где хотите. Мы его не получаем.</li>
+<li>Заметки, задачи, фото, рисунки, аудиозаписи, разделы и напоминания хранятся только на вашем устройстве. Аккаунта и облачной синхронизации нет.</li>
+<li>Скрытые заметки открываются отпечатком или PIN-кодом телефона (их проверяет Android) либо вашим кодом — он хранится на телефоне только в виде хеша.</li>
+<li>Резервная копия — файл, который вы создаёте и храните где хотите. Мы его не получаем. Автоматическая облачная копия Android для приложения выключена; перенос на новый телефон системным переносом «с телефона на телефон» копирует данные напрямую между вашими телефонами.</li>
 <li>Напоминания, будильники и уведомления работают на телефоне.</li></ul>
 <h2>3. Микрофон и диктовка</h2><p>Диктовка использует встроенный сервис распознавания речи вашего телефона (например Google или производителя телефона); обработка регулируется политикой этого сервиса. Если вы скачали офлайн-язык, распознавание полностью идёт на телефоне. Ваш голос мы не получаем.</p>
 <h2>4. Что приложение отправляет на наш сервер</h2><p>Сервер работает на Supabase (центр обработки данных в Европейском союзе). Отправляется только:</p><ul class="feat">
-<li><b>Проверка обновлений</b> — примерно раз в сутки приложение скачивает маленький файл с номером последней версии и сравнивает его на телефоне. О вас ничего не отправляется.</li>
+<li><b>Проверка обновлений</b> — при открытии приложения (не чаще раза в 10 минут) оно скачивает маленькие файлы с номером последней версии и настройками приложения и сравнивает их на телефоне. О вас ничего не отправляется.</li>
 <li><b>Анонимная статистика</b> (выключается в «Настройки → Статистика») — случайный номер установки, версия приложения, марка и модель телефона, версия Android и счётчики действий за сутки (например, сколько создано заметок). Никогда — текст заметок, заголовки и разделы.</li>
 <li><b>Обратная связь</b> — только когда вы её отправляете: ваше сообщение, скриншот (по желанию), версия приложения, модель телефона, версия Android, язык телефона и номер установки. На скриншоте могут быть видны заметки — прикладывайте, только если вы не против. Чтобы мы быстрее ответили, разработчику приходит уведомление в Telegram с версией приложения, моделью телефона и первой строкой сообщения (Telegram обрабатывает его по своей политике).</li>
-<li><b>Скачивание офлайн-языка</b> — запрос файла модели распознавания.</li>
+<li><b>Скачивание офлайн-языка</b> — только по вашей кнопке: запрос файла модели распознавания с нашего сервера, а если он недоступен — с сайта проекта Vosk (alphacephei.com).</li>
 <li><b>Умные действия (PRO)</b> — только когда вы их используете: выбранный текст через наш сервер передаётся поставщику ИИ (OpenAI, США), чтобы получить результат. Текст мы не храним. Результат хранится до 10 минут, чтобы не потеряться при обрыве связи, и удаляется. Мы храним техническую запись без содержания (действие, размер, токены, стоимость, время) и анонимный номер пользователя для подсчёта лимитов. Поставщик обрабатывает текст по своей политике.</li></ul>
 <p>Как любой интернет-сервис, хостинг технически обрабатывает ваш IP-адрес, чтобы доставить запрос; в наших записях мы его не храним.</p>
 <p>Данные, указанные в этом разделе, передаются на серверы за пределами России (ЕС, а для умных действий — США). Используя эти функции, вы соглашаетесь на такую передачу.</p>
@@ -181,8 +184,9 @@ page("ru", "privacy", "Политика конфиденциальности —
 <h2>6. Сколько храним</h2><p>Статистику и обратную связь — до 12 месяцев, технические записи об умных действиях — до 24 месяцев, затем удаляем или обобщаем.</p>
 <h2>7. Ваш выбор</h2><ul class="feat"><li>Выключить статистику — «Настройки → Статистика».</li><li>Не пользоваться обратной связью и умными действиями — тогда больше ничего не отправляется.</li>
 <li>Удалить приложение — удалятся все заметки на телефоне.</li><li>Попросить удалить данные на сервере — напишите нам и укажите номер установки («Настройки → Статистика»). Удалим в течение 30 дней.</li></ul>
-<h2>8. Дети</h2><p>Приложение не предназначено для детей младше 13 лет; мы сознательно не собираем их данные.</p>
-<h2>9. Изменения</h2><p>Если политика изменится, мы обновим эту страницу и дату выше.</p>
+<h2>8. Разрешения</h2><ul class="feat"><li>Микрофон — только пока вы диктуете или записываете аудио.</li><li>Уведомления, точные будильники и будильник на весь экран — для напоминаний, в том числе поверх экрана блокировки.</li><li>Запуск после перезагрузки — чтобы вернуть напоминания.</li><li>Отпечаток — чтобы открыть скрытые заметки.</li><li>Интернет — только для того, что перечислено в разделе 4.</li><li>Установка приложений — только в версии с нашего сайта, чтобы ставить её обновления; в версиях из магазинов этого разрешения нет.</li></ul>
+<h2>9. Дети</h2><p>Приложение не предназначено для детей младше 13 лет; мы сознательно не собираем их данные.</p>
+<h2>10. Изменения</h2><p>Если политика изменится, мы обновим эту страницу и дату выше.</p>
 </main>""".replace("UPDATED_RU", UPDATED_RU), "Политика конфиденциальности приложения «Вспомнить» от Stone Flower Studio.")
 
 open(os.path.join(ROOT, ".nojekyll"), "w").close()
