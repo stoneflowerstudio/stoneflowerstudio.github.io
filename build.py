@@ -77,7 +77,7 @@ def ic(n, size=28, color="var(--acc-text)"):
 L = {
  "ru": dict(
   eyebrow="Приложения и игры", h1="Делаем приложения, которыми пользуемся сами",
-  lead="Stone Flower Studio — небольшая студия. Мы делаем спокойные, надёжные вещи с душой — и в первую очередь для себя.",
+  lead="Небольшая студия. Мы делаем спокойные, надёжные вещи с душой — и в первую очередь для себя.",
   b_apps="Наши приложения", b_beta="Стать тестировщиком", replay="Вырастить цветок ещё раз",
   values=[("heart", "Для себя — значит честно", "Каждое приложение сначала нужно нам самим. Поэтому в нём нет лишнего."),
           ("lock", "Ваши данные — ваши", "Личное хранится на телефоне. Без слежки и лишних разрешений."),
@@ -103,7 +103,7 @@ L = {
   title="Stone Flower Studio — приложения, которыми пользуемся сами", desc="Stone Flower Studio — небольшая студия: спокойные, надёжные приложения с душой."),
  "en": dict(
   eyebrow="Apps and games", h1="We make apps we use ourselves",
-  lead="Stone Flower Studio is a small studio. We make calm, reliable things with care — first of all for ourselves.",
+  lead="A small studio. We make calm, reliable things with care — first of all for ourselves.",
   b_apps="Our apps", b_beta="Become a tester", replay="Grow the flower again",
   values=[("heart", "Made for us — so it's honest", "Every app is something we need ourselves first. So there's nothing extra in it."),
           ("lock", "Your data is yours", "Personal things stay on your phone. No tracking, no needless permissions."),
@@ -143,7 +143,7 @@ def home(lang):
 <section data-sec="0" style="padding: 40px 0 8px">
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px">
 <div style="flex:1 1 520px;min-width:0">
-<p class="eyebrow">{l['eyebrow']}</p><h1>{l['h1']}</h1><p class="lead">{l['lead']}</p>
+<h1 class="studio">Stone Flower Studio</h1><p class="tagline">{l['h1']}</p><p class="lead">{l['lead']}</p>
 <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
 <a class="btn acc" href="#apps">{l['b_apps']}</a><a class="btn line" href="#contact" data-topic="{beta_topic}">{l['b_beta']}</a>
 <button type="button" class="ghost" id="sfs-replay">{ic('replay', 16, 'currentColor')}{l['replay']}</button>
