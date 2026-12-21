@@ -8,60 +8,53 @@ UPDATED_EN = "December 5, 2026"
 UPDATED_RU = "5 декабря 2026 г."
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
-CSS = """
-:root{--bg:#0B0F0D;--bg2:#121A17;--card:#16211D;--line:#22332D;--text:#EEF2EF;--muted:#9FB0A9;--green:#36C29A;--green2:#7FE0C2;--amber:#FFB400}
-*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-a{color:var(--green2)}a:hover{color:var(--amber)}
-.wrap{max-width:960px;margin:0 auto;padding:0 20px}
-header.top{border-bottom:1px solid var(--line);background:rgba(11,15,13,.9);position:sticky;top:0;backdrop-filter:blur(8px);z-index:2}
-header.top .wrap{display:flex;align-items:center;gap:12px;height:60px}
-.brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:800;letter-spacing:.2px}
-.brand img{width:32px;height:32px;border-radius:8px}
-nav{margin-left:auto;display:flex;gap:18px;font-size:15px}nav a{color:var(--muted);text-decoration:none}nav a:hover,nav a.on{color:var(--text)}
-.lang{margin-left:8px;font-size:13px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;text-decoration:none;color:var(--muted)}
-.hero{max-width:1200px;margin:0 auto}.hero img{width:100%;height:auto;display:block;border-radius:0 0 24px 24px}
-h1{font-size:36px;line-height:1.2;margin:40px 0 12px}h2{font-size:24px;margin:36px 0 10px}h3{font-size:18px;margin:24px 0 6px}
-.lead{font-size:19px;color:var(--muted);max-width:640px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
-.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:flex-start;text-decoration:none;color:var(--text)}
-.card img{width:64px;height:64px;border-radius:16px;flex:none}.card p{margin:4px 0 0;color:var(--muted);font-size:15px}
-.card.soon{opacity:.6}
-.pill{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:rgba(255,180,0,.15);color:var(--amber);margin-left:6px;vertical-align:2px}
-ul.feat{padding-left:20px}ul.feat li{margin:6px 0}
-.doc{max-width:760px}.doc p,.doc li{color:#D5DED9}.muted{color:var(--muted)}
-footer{border-top:1px solid var(--line);margin-top:56px;padding:24px 0;color:var(--muted);font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between}
-@media (max-width:640px){header.top .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:8px;row-gap:6px}nav{order:3;width:100%;margin-left:0;gap:16px;font-size:14px;overflow-x:auto;white-space:nowrap}.lang{margin-left:auto}h1{font-size:28px}}
-"""
+SHOW_GAMES = False    # «Для своих»: включить, когда будет первая игра (APK в assets/)
+SHOW_DONATE = False   # «Поддержать»: включить, когда выберем сервис донатов и кошелёк
+DONATE_URL = "#"      # ссылка на сервис донатов
+CRYPTO_URL = "#"      # страница/адрес криптокошелька
+
+SUN = '<svg class="sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'
+MOON = '<svg class="moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+# runs before paint: saved theme, else the system one; marks that JS is on (for reveal effects)
+HEAD_JS = "<script>(function(){var t;try{t=localStorage.getItem('sfs-theme')}catch(e){}if(!t)t=matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';var r=document.documentElement;r.setAttribute('data-theme',t);r.classList.add('js')})()</script>"
 
 T = {
- "en": dict(lang="en", home="Home", app="Vspomnit", privacy="Privacy", support="Support", other="Русский",
-            foot="© 2026 Stone Flower Studio. Thoughtful apps and games, crafted like stone.", prefix=""),
- "ru": dict(lang="ru", home="Главная", app="Вспомнить", privacy="Конфиденциальность", support="Поддержка", other="English",
-            foot="© 2026 Stone Flower Studio. Приложения и игры, сделанные как из камня.", prefix="ru/"),
+ "en": dict(lang="en", home="Home", app="Vspomnit", privacy="Privacy", support="Support", other="Русский", theme="Switch theme: light or dark",
+            foot="© 2026 Stone Flower Studio", prefix=""),
+ "ru": dict(lang="ru", home="Главная", app="Вспомнить", privacy="Конфиденциальность", support="Поддержка", other="English", theme="Сменить тему: светлая или тёмная",
+            foot="© 2026 Stone Flower Studio", prefix="ru/"),
 }
 
-def page(lang, slug, title, body, desc):
+def page(lang, slug, title, body, desc, navs=None, home=False):
     t = T[lang]
     depth = slug.count("/") + (1 if slug else 0) + (1 if lang == "ru" else 0)
     up = "../" * depth
     def link(s): return up + t["prefix"] + (s + "/" if s else "")
     other_lang = "ru" if lang == "en" else "en"
     other = up + T[other_lang]["prefix"] + (slug + "/" if slug else "")
-    navs = "".join(f'<a href="{link(s)}"{" class=on" if s == slug else ""}>{t[k]}</a>'
-                   for s, k in (("", "home"), ("vspomnit", "app"), ("privacy", "privacy"), ("support", "support")))
+    if navs is None:
+        navs = "".join(f'<a href="{link(s)}"{" class=on" if s == slug else ""}>{t[k]}</a>'
+                       for s, k in (("", "home"), ("vspomnit", "app"), ("privacy", "privacy"), ("support", "support")))
+    flower = f'<canvas id="sfs-flower" aria-hidden="true"></canvas>' if home else ''
     html = f"""<!doctype html>
-<html lang="{t['lang']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="{t['lang']}" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title><meta name="description" content="{desc}">
+<meta name="theme-color" content="#0B0F0D">
 <link rel="icon" href="{up}assets/favicon.png"><link rel="apple-touch-icon" href="{up}assets/apple-touch-icon.png">
-<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="{up}assets/header.jpg">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}"><meta property="og:image" content="https://stoneflowerstudio.github.io/assets/og-logo.png">
 <link rel="alternate" hreflang="{other_lang}" href="{other}">
-<style>{CSS}</style></head><body>
+{HEAD_JS}
+<link rel="stylesheet" href="{up}assets/site.css"></head><body>
+{flower}
 <header class="top"><div class="wrap"><a class="brand" href="{link('')}"><img src="{up}assets/logo.svg" alt=""><span>Stone Flower Studio</span></a>
-<nav>{navs}</nav><a class="lang" href="{other}">{t['other']}</a></div></header>
+<nav class="main">{navs}</nav>
+<button type="button" class="theme-btn" aria-label="{t['theme']}">{SUN}{MOON}</button>
+<a class="lang" href="{other}">{t['other']}</a></div></header>
+<div class="page">
 {body.replace('{UP}', up).replace('{EMAIL}', EMAIL)}
-<footer><div class="wrap"><span>{t['foot']}</span><span><a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>
+</div>
+<footer><div class="wrap"><span>{t['foot']}</span><span class="links"><a href="{link('privacy')}">{t['privacy']}</a><a href="{link('support')}">{t['support']}</a><a href="mailto:{EMAIL}">{EMAIL}</a></span></div></footer>
+<script src="{up}assets/site.js"></script>{f'<script src="{up}assets/flower.js"></script>' if home else ''}
 </body></html>
 """
     path = os.path.join(ROOT, t["prefix"], slug, "index.html")
@@ -69,27 +62,155 @@ def page(lang, slug, title, body, desc):
     open(path, "w", encoding="utf-8").write(html)
 
 # ---------- HOME ----------
-page("en", "", "Stone Flower Studio", """
-<div class="hero"><img src="{UP}assets/header.jpg" alt="Stone Flower Studio"></div>
-<main class="wrap"><h1>Thoughtful apps and games, crafted like stone</h1>
-<p class="lead">We are a small independent studio. We make calm, reliable apps that are simple to start and made to last.</p>
-<h2>Our apps</h2><div class="cards">
-<a class="card" href="vspomnit/"><img src="{UP}assets/vspomnit.svg" alt=""><div><b>Vspomnit</b><span class="pill">beta</span><p>Voice notes that remember for you: dictate, and it reminds you at the right time.</p></div></a>
-<div class="card soon"><img src="{UP}assets/logo.svg" alt=""><div><b>More to come</b><p>New apps and games are on the way.</p></div></div>
-</div></main>""", "Stone Flower Studio — thoughtful apps and games, crafted like stone.")
+ICON = {
+ "heart": '<path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10z"/>',
+ "lock": '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+ "grow": '<path d="M4 20l5-6 4 3 7-9"/><path d="M15 8h5v5"/>',
+ "play": '<path d="M5 3l14 9-14 9z"/>', "square": '<rect x="4" y="4" width="16" height="16" rx="4"/>', "circle": '<circle cx="12" cy="12" r="8"/>',
+ "plus": '<path d="M12 5v14M5 12h14"/>', "down": '<path d="M12 4v12M6 10l6 6 6-6M5 20h14"/>',
+ "replay": '<path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/>',
+}
+def ic(n, size=28, color="var(--acc-text)"):
+    return f'<svg aria-hidden="true" width="{size}" height="{size}" viewBox="0 0 24 24" fill="none" stroke="{color}" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">{ICON[n]}</svg>'
 
-page("ru", "", "Stone Flower Studio", """
-<div class="hero"><img src="{UP}assets/header.jpg" alt="Stone Flower Studio"></div>
-<main class="wrap"><h1>Приложения и игры, сделанные как из камня</h1>
-<p class="lead">Мы — небольшая независимая студия. Делаем спокойные и надёжные приложения: просто начать, служат долго.</p>
-<h2>Наши приложения</h2><div class="cards">
-<a class="card" href="vspomnit/"><img src="{UP}assets/vspomnit.svg" alt=""><div><b>Вспомнить</b><span class="pill">бета</span><p>Заметки голосом, которые помнят за вас: надиктовали — и напомнит вовремя.</p></div></a>
-<div class="card soon"><img src="{UP}assets/logo.svg" alt=""><div><b>Скоро ещё</b><p>Новые приложения и игры уже в работе.</p></div></div>
-</div></main>""", "Stone Flower Studio — приложения и игры, сделанные как из камня.")
+L = {
+ "ru": dict(
+  eyebrow="Приложения и игры", h1="Делаем приложения, которыми пользуемся сами",
+  lead="Stone Flower Studio — небольшая студия. Мы делаем спокойные, надёжные вещи с душой — и в первую очередь для себя.",
+  b_apps="Наши приложения", b_beta="Стать тестировщиком", replay="Вырастить цветок ещё раз",
+  values=[("heart", "Для себя — значит честно", "Каждое приложение сначала нужно нам самим. Поэтому в нём нет лишнего."),
+          ("lock", "Ваши данные — ваши", "Личное хранится на телефоне. Без слежки и лишних разрешений."),
+          ("grow", "Растём вместе с вами", "Отзывы тестировщиков реально меняют приложения. Нас слышно — и мы слышим.")],
+  n_apps="Приложения", n_beta="Бета-тест", n_fun="Для своих", n_support="Поддержать", n_contact="Связь",
+  apps_h="Наши приложения", apps_p="Скоро в магазинах — выбирайте тот, которым пользуетесь.",
+  app_name="Вспомнить", app_pill="бета", app_desc="Голосовые заметки, которые сами напомнят в нужный момент.",
+  stores=[("play", "Скоро в", "Google Play"), ("square", "Скоро в", "AppGallery"), ("circle", "Скоро в", "RuStore")],
+  next_app="Здесь появится следующее приложение. Станьте тестировщиком — узнаете первыми.",
+  beta_eyebrow="В разработке", beta_h="Попробуйте раньше всех",
+  beta_p="Эти приложения ещё в работе. Мы делаем их с душой и для себя. Если вам нравится то, что получается, лучшая поддержка — попробовать раньше всех и рассказать, что не так.",
+  beta_app_sub="Заметки голосом и напоминания", beta_more="Подробнее о «Вспомнить»",
+  fun_h="Для своих", fun_p="Игры, которые мы сделали просто из интереса или для своей компании. В магазинах их нет, юмор в них — внутренний, и не всем он будет понятен. Но если любопытно — скачивайте бесплатно и играйте.",
+  shot="Кадр из игры", game="[Название игры]", game_line="[Одна строка — о чём игра]", apk="Скачать APK",
+  apk_h="Как установить APK", apk_p="Android спросит разрешение на установку «из неизвестного источника» — это нормально для файлов не из магазина. Разрешите один раз для браузера, а после установки можно выключить.",
+  sup_h="Поддержать студию", sup_p="Если вам нравится то, что мы делаем, и вы хотите нас поддержать, можно помочь финансово. Всё уходит на развитие: тестовые телефоны, сервер, публикацию в магазинах. Это добровольно — приложения от этого не станут для вас хуже или лучше.",
+  donate="Поддержать", crypto="Криптокошелёк",
+  c_h="Связаться с нами", c_p="Вопрос, идея, нашли ошибку? Напишите — мы читаем каждое сообщение и отвечаем на почту, которую вы укажете.", c_time="Обычно отвечаем в течение 1–3 дней.",
+  f_name="Имя", f_name_ph="Как к вам обращаться", f_email="Почта для ответа", f_topic="Тема",
+  topics=["Вопрос", "Идея", "Нашёл ошибку", "Бета-тест", "Сотрудничество"], f_app="Приложение", apps_opts=["Вспомнить", "Игры «Для своих»", "Другое"],
+  f_msg="Сообщение", f_msg_ph="Расскажите подробнее", send="Отправить", f_note="Откроется ваша почта с готовым письмом.",
+  title="Stone Flower Studio — приложения, которыми пользуемся сами", desc="Stone Flower Studio — небольшая студия: спокойные, надёжные приложения с душой."),
+ "en": dict(
+  eyebrow="Apps and games", h1="We make apps we use ourselves",
+  lead="Stone Flower Studio is a small studio. We make calm, reliable things with care — first of all for ourselves.",
+  b_apps="Our apps", b_beta="Become a tester", replay="Grow the flower again",
+  values=[("heart", "Made for us — so it's honest", "Every app is something we need ourselves first. So there's nothing extra in it."),
+          ("lock", "Your data is yours", "Personal things stay on your phone. No tracking, no needless permissions."),
+          ("grow", "We grow together", "Testers' feedback really changes our apps. You're heard — and we listen.")],
+  n_apps="Apps", n_beta="Beta", n_fun="Just for fun", n_support="Support us", n_contact="Contact",
+  apps_h="Our apps", apps_p="Coming to stores soon — pick the one you use.",
+  app_name="Vspomnit", app_pill="beta", app_desc="Voice notes that remind you at the right moment.",
+  stores=[("play", "Soon on", "Google Play"), ("square", "Soon on", "AppGallery"), ("circle", "Soon on", "RuStore")],
+  next_app="Our next app will appear here. Become a tester to hear about it first.",
+  beta_eyebrow="In development", beta_h="Try it before everyone else",
+  beta_p="These apps are still in the works. We make them with care, for ourselves. If you like where they're going, the best support is to try them early and tell us what's wrong.",
+  beta_app_sub="Voice notes and reminders", beta_more="More about Vspomnit",
+  fun_h="Just for fun", fun_p="Games we made out of curiosity or for our friends. They're not in stores, and the humour is an inside joke. But if you're curious — download them for free and play.",
+  shot="Game screenshot", game="[Game title]", game_line="[One line about the game]", apk="Download APK",
+  apk_h="How to install an APK", apk_p="Android will ask to allow installs from an unknown source — that's normal for files outside a store. Allow it once for your browser; you can turn it off after installing.",
+  sup_h="Support the studio", sup_p="If you like what we do and want to support us, you can help financially. Everything goes into development: test phones, the server, store publishing. It's voluntary — the apps won't get better or worse for you either way.",
+  donate="Support", crypto="Crypto wallet",
+  c_h="Get in touch", c_p="A question, an idea, found a bug? Write to us — we read every message and reply to the email you give.", c_time="We usually reply within 1–3 days.",
+  f_name="Name", f_name_ph="What should we call you", f_email="Email for the reply", f_topic="Topic",
+  topics=["Question", "Idea", "Found a bug", "Beta test", "Partnership"], f_app="App", apps_opts=["Vspomnit", "Just-for-fun games", "Other"],
+  f_msg="Message", f_msg_ph="Tell us more", send="Send", f_note="Your mail app will open with the letter ready.",
+  title="Stone Flower Studio — apps we use ourselves", desc="Stone Flower Studio is a small studio making calm, reliable apps with care."),
+}
+
+def home(lang):
+    l = L[lang]; beta_topic = l["topics"][3]
+    secs = [("apps", l["n_apps"]), ("beta", l["n_beta"])]
+    if SHOW_GAMES: secs.append(("fun", l["n_fun"]))
+    if SHOW_DONATE: secs.append(("support", l["n_support"]))
+    secs.append(("contact", l["n_contact"]))
+    idx = {sid: i + 1 for i, (sid, _) in enumerate(secs)}
+    navs = "".join(f'<a href="#{sid}" data-go="{idx[sid]}">{name}</a>' for sid, name in secs)
+    values = "".join(f'<div class="card small lift">{ic(i)}<h3>{h}</h3><p>{p}</p></div>' for i, h, p in l["values"])
+    badges = "".join(f'<span class="badge soon">{ic(i, 18, "currentColor")}<span><small>{pre}</small>{name}</span></span>' for i, pre, name in l["stores"])
+    b = f"""<main class="wrap">
+<section data-sec="0" style="padding: 40px 0 8px">
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px">
+<div style="flex:1 1 520px;min-width:0">
+<p class="eyebrow">{l['eyebrow']}</p><h1>{l['h1']}</h1><p class="lead">{l['lead']}</p>
+<div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px">
+<a class="btn acc" href="#apps">{l['b_apps']}</a><a class="btn line" href="#contact" data-topic="{beta_topic}">{l['b_beta']}</a>
+<button type="button" class="ghost" id="sfs-replay">{ic('replay', 16, 'currentColor')}{l['replay']}</button>
+</div></div>
+<div id="sfs-slot" aria-hidden="true" style="flex:1 1 340px;height:380px"></div>
+</div>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr));margin-top:16px">{values}</div>
+</section>
+
+<section id="apps" data-sec="{idx['apps']}" class="block rv pre">
+<h2 style="margin-bottom:6px">{l['apps_h']}</h2><p class="muted" style="margin:0 0 20px">{l['apps_p']}</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(320px,1fr))">
+<div class="card lift" style="display:flex;gap:16px;align-items:flex-start">
+<img src="{{UP}}assets/vspomnit.svg" alt="" style="width:64px;height:64px;border-radius:16px;flex:none">
+<div style="min-width:0"><a href="vspomnit/" style="color:var(--text);font-weight:800;font-size:18px;text-decoration:none">{l['app_name']}</a><span class="pill">{l['app_pill']}</span>
+<p style="margin:2px 0 14px">{l['app_desc']}</p><div class="badges">{badges}</div></div></div>
+<div style="border:1px dashed var(--line2);border-radius:20px;padding:22px;display:flex;gap:16px;align-items:center;color:var(--muted)">
+<div style="width:64px;height:64px;border-radius:16px;border:1px dashed var(--line2);flex:none;display:flex;align-items:center;justify-content:center">{ic('plus', 24, 'var(--muted)')}</div>
+<p style="margin:0;font-size:15px">{l['next_app']}</p></div>
+</div></section>
+
+<section id="beta" data-sec="{idx['beta']}" class="block rv pre">
+<div class="panel"><div style="flex:999 1 460px;min-width:0">
+<p class="eyebrow amber">{l['beta_eyebrow']}</p><h2>{l['beta_h']}</h2><p class="soft" style="margin:0">{l['beta_p']}</p></div>
+<div style="flex:1 1 300px;display:flex;flex-direction:column;gap:12px">
+<div class="card" style="border-radius:18px;padding:16px;display:flex;gap:14px;align-items:center"><img src="{{UP}}assets/vspomnit.svg" alt="" style="width:52px;height:52px;border-radius:14px;flex:none">
+<div style="min-width:0"><b>{l['app_name']}</b><span class="pill">{l['app_pill']} 0.4</span><p style="margin:2px 0 0;font-size:14px">{l['beta_app_sub']}</p></div></div>
+<div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn acc" style="flex:1 1 auto" href="#contact" data-topic="{beta_topic}">{l['b_beta']}</a><a class="btn line" style="flex:1 1 auto" href="vspomnit/">{l['beta_more']}</a></div>
+</div></div></section>
+"""
+    if SHOW_GAMES:
+        game = f"""<div class="card lift" style="padding:0;overflow:hidden"><div style="aspect-ratio:16/9;background:var(--slot);color:var(--muted);display:flex;align-items:center;justify-content:center;font-size:14px">{l['shot']}</div>
+<div style="padding:16px 18px"><b>{l['game']}</b><p style="margin:2px 0 12px;font-size:14px">{l['game_line']}</p><a href="#" style="display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14px;text-decoration:none">{ic('down', 16, 'currentColor')}{l['apk']}</a></div></div>"""
+        b += f"""
+<section id="fun" data-sec="{idx['fun']}" class="block rv pre">
+<h2 style="margin-bottom:6px">{l['fun_h']}</h2><p class="muted" style="margin:0 0 20px;max-width:720px">{l['fun_p']}</p>
+<div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(240px,1fr))">{game}{game}
+<div class="card" style="background:var(--bg2);font-size:14px;color:var(--muted)"><b style="color:var(--text)">{l['apk_h']}</b><p style="margin:6px 0 0;font-size:14px">{l['apk_p']}</p></div>
+</div></section>
+"""
+    if SHOW_DONATE:
+        b += f"""
+<section id="support" data-sec="{idx['support']}" class="block rv pre">
+<div class="card" style="display:flex;flex-wrap:wrap;gap:28px;align-items:center;border-radius:24px;padding:32px">
+<div style="flex:999 1 460px;min-width:0"><h2>{l['sup_h']}</h2><p class="soft" style="margin:0;font-size:16px">{l['sup_p']}</p></div>
+<div style="flex:1 1 260px;display:flex;flex-direction:column;gap:10px"><a class="btn amber" href="{DONATE_URL}">{l['donate']}</a><a class="btn line" href="{CRYPTO_URL}">{l['crypto']}</a></div>
+</div></section>
+"""
+    opts = lambda xs: "".join(f"<option>{x}</option>" for x in xs)
+    b += f"""
+<section id="contact" data-sec="{idx['contact']}" class="block rv pre" style="padding-bottom:8px">
+<div style="display:flex;flex-wrap:wrap;gap:32px">
+<div style="flex:1 1 280px"><h2>{l['c_h']}</h2><p class="muted" style="margin:0 0 12px">{l['c_p']}</p><p class="muted" style="margin:0;font-size:14px">{l['c_time']}</p></div>
+<form class="contact" data-to="{{EMAIL}}" style="flex:999 1 480px;min-width:0">
+<label>{l['f_name']}<input name="name" type="text" placeholder="{l['f_name_ph']}" autocomplete="name"></label>
+<label>{l['f_email']}<input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label>{l['f_topic']}<select name="topic">{opts(l['topics'])}</select></label>
+<label>{l['f_app']}<select name="app">{opts(l['apps_opts'])}</select></label>
+<label class="full">{l['f_msg']}<textarea name="message" rows="5" placeholder="{l['f_msg_ph']}" required></textarea></label>
+<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="submit" class="btn acc">{l['send']}</button><span class="muted" style="font-size:13px">{l['f_note']}</span></div>
+</form></div></section>
+</main>"""
+    page(lang, "", l["title"], b, l["desc"], navs=navs, home=True)
+
+home("en")
+home("ru")
 
 # ---------- APP ----------
 page("en", "vspomnit", "Vspomnit — voice notes that remember", """
-<main class="wrap"><div style="display:flex;gap:18px;align-items:center;margin-top:40px"><img src="{UP}assets/vspomnit.svg" alt="" width="88" height="88" style="border-radius:22px">
+<main class="wrap doc"><div style="display:flex;gap:18px;align-items:center"><img src="{UP}assets/vspomnit.svg" alt="" width="88" height="88" style="border-radius:22px">
 <div><h1 style="margin:0">Vspomnit</h1><p class="muted" style="margin:4px 0 0">Speak — it writes it down and reminds you on time.</p></div></div>
 <h2>What it does</h2><ul class="feat">
 <li><b>Notes by voice.</b> Tap the microphone and talk — the app tidies up the text for you.</li>
@@ -103,7 +224,7 @@ page("en", "vspomnit", "Vspomnit — voice notes that remember", """
      "Vspomnit — voice notes and reminders that remember for you.")
 
 page("ru", "vspomnit", "Вспомнить — заметки голосом, которые помнят за вас", """
-<main class="wrap"><div style="display:flex;gap:18px;align-items:center;margin-top:40px"><img src="{UP}assets/vspomnit.svg" alt="" width="88" height="88" style="border-radius:22px">
+<main class="wrap doc"><div style="display:flex;gap:18px;align-items:center"><img src="{UP}assets/vspomnit.svg" alt="" width="88" height="88" style="border-radius:22px">
 <div><h1 style="margin:0">Вспомнить</h1><p class="muted" style="margin:4px 0 0">Говорите — запишу и напомню вовремя.</p></div></div>
 <h2>Что умеет</h2><ul class="feat">
 <li><b>Заметки голосом.</b> Нажмите микрофон и говорите — приложение само приведёт текст в порядок.</li>
