@@ -51,13 +51,15 @@
 <section id="contact" data-sec="3" class="block rv pre" style="padding-bottom:8px">
 <div style="display:flex;flex-wrap:wrap;gap:32px">
 <div style="flex:1 1 280px"><h2>Get in touch</h2><p class="muted" style="margin:0 0 12px">A question, an idea, found a bug? Write to us — we read every message and reply to the email you give.</p><p class="muted" style="margin:0;font-size:14px">We usually reply within 1–3 days.</p></div>
-<form class="contact" data-to="troshkindv61@gmail.com" style="flex:999 1 480px;min-width:0">
+<form class="contact" data-to="troshkindv61@gmail.com" data-endpoint="https://pkrdecwzndywlpqwphgh.supabase.co/functions/v1/contact" data-lang="en" data-sending="Sending…" data-ok="Thank you! We have your message and will reply to the email you gave." data-limit="Too many messages today. Please try tomorrow or email us:" data-err="Couldn’t send it. Please email us:" style="flex:999 1 480px;min-width:0">
+<label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <label>Name<input name="name" type="text" placeholder="What should we call you" autocomplete="name"></label>
-<label>Email for the reply<input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label>Email for the reply<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
 <label>Topic<select name="topic"><option>Question</option><option>Idea</option><option>Found a bug</option><option>Beta test</option><option>Partnership</option></select></label>
 <label>App<select name="app"><option>Vspomnit</option><option>Just-for-fun games</option><option>Other</option></select></label>
 <label class="full">Message<textarea name="message" rows="5" placeholder="Tell us more" required></textarea></label>
-<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="submit" class="btn acc">Send</button><span class="muted" style="font-size:13px">Your mail app will open with the letter ready.</span></div>
+<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="submit" class="btn acc">Send</button><span class="muted" style="font-size:13px">By sending, you agree to the <a href="privacy/#site">privacy policy</a>.</span></div>
+<p class="full form-status" role="status" aria-live="polite" hidden></p>
 </form></div></section>
 </main>
 </div>

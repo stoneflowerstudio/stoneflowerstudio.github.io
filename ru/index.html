@@ -51,13 +51,15 @@
 <section id="contact" data-sec="3" class="block rv pre" style="padding-bottom:8px">
 <div style="display:flex;flex-wrap:wrap;gap:32px">
 <div style="flex:1 1 280px"><h2>Связаться с нами</h2><p class="muted" style="margin:0 0 12px">Вопрос, идея, нашли ошибку? Напишите — мы читаем каждое сообщение и отвечаем на почту, которую вы укажете.</p><p class="muted" style="margin:0;font-size:14px">Обычно отвечаем в течение 1–3 дней.</p></div>
-<form class="contact" data-to="troshkindv61@gmail.com" style="flex:999 1 480px;min-width:0">
+<form class="contact" data-to="troshkindv61@gmail.com" data-endpoint="https://pkrdecwzndywlpqwphgh.supabase.co/functions/v1/contact" data-lang="ru" data-sending="Отправляем…" data-ok="Спасибо! Сообщение у нас — ответим на указанную почту." data-limit="Слишком много сообщений за сегодня. Попробуйте завтра или напишите на почту:" data-err="Не получилось отправить. Напишите, пожалуйста, на почту:" style="flex:999 1 480px;min-width:0">
+<label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <label>Имя<input name="name" type="text" placeholder="Как к вам обращаться" autocomplete="name"></label>
-<label>Почта для ответа<input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label>Почта для ответа<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
 <label>Тема<select name="topic"><option>Вопрос</option><option>Идея</option><option>Нашёл ошибку</option><option>Бета-тест</option><option>Сотрудничество</option></select></label>
 <label>Приложение<select name="app"><option>Вспомнить</option><option>Игры «Для своих»</option><option>Другое</option></select></label>
 <label class="full">Сообщение<textarea name="message" rows="5" placeholder="Расскажите подробнее" required></textarea></label>
-<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="submit" class="btn acc">Отправить</button><span class="muted" style="font-size:13px">Откроется ваша почта с готовым письмом.</span></div>
+<div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="submit" class="btn acc">Отправить</button><span class="muted" style="font-size:13px">Отправляя, вы соглашаетесь с <a href="privacy/#site">политикой конфиденциальности</a>.</span></div>
+<p class="full form-status" role="status" aria-live="polite" hidden></p>
 </form></div></section>
 </main>
 </div>

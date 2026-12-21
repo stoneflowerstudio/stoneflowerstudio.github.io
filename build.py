@@ -4,12 +4,13 @@ Edit EMAIL / UPDATED below and run: python3 build.py  (writes the .html files ne
 import os
 
 EMAIL = "troshkindv61@gmail.com"          # публичная почта поддержки
-UPDATED_EN = "December 5, 2026"
-UPDATED_RU = "5 декабря 2026 г."
+UPDATED_EN = "December 21, 2026"
+UPDATED_RU = "21 декабря 2026 г."
 ROOT = os.path.dirname(os.path.abspath(__file__))
 
 SHOW_GAMES = False    # «Для своих»: включить, когда будет первая игра (APK в assets/)
 SHOW_DONATE = False   # «Поддержать»: включить, когда выберем сервис донатов и кошелёк
+CONTACT_URL = "https://pkrdecwzndywlpqwphgh.supabase.co/functions/v1/contact"   # функция contact (Vspomnit/server)
 DONATE_URL = "#"      # ссылка на сервис донатов
 CRYPTO_URL = "#"      # страница/адрес криптокошелька
 
@@ -97,7 +98,8 @@ L = {
   c_h="Связаться с нами", c_p="Вопрос, идея, нашли ошибку? Напишите — мы читаем каждое сообщение и отвечаем на почту, которую вы укажете.", c_time="Обычно отвечаем в течение 1–3 дней.",
   f_name="Имя", f_name_ph="Как к вам обращаться", f_email="Почта для ответа", f_topic="Тема",
   topics=["Вопрос", "Идея", "Нашёл ошибку", "Бета-тест", "Сотрудничество"], f_app="Приложение", apps_opts=["Вспомнить", "Игры «Для своих»", "Другое"],
-  f_msg="Сообщение", f_msg_ph="Расскажите подробнее", send="Отправить", f_note="Откроется ваша почта с готовым письмом.",
+  f_msg="Сообщение", f_msg_ph="Расскажите подробнее", send="Отправить", sending="Отправляем…", f_note="Отправляя, вы соглашаетесь с <a href=\"privacy/#site\">политикой конфиденциальности</a>.",
+  f_ok="Спасибо! Сообщение у нас — ответим на указанную почту.", f_limit="Слишком много сообщений за сегодня. Попробуйте завтра или напишите на почту:", f_err="Не получилось отправить. Напишите, пожалуйста, на почту:",
   title="Stone Flower Studio — приложения, которыми пользуемся сами", desc="Stone Flower Studio — небольшая студия: спокойные, надёжные приложения с душой."),
  "en": dict(
   eyebrow="Apps and games", h1="We make apps we use ourselves",
@@ -122,7 +124,8 @@ L = {
   c_h="Get in touch", c_p="A question, an idea, found a bug? Write to us — we read every message and reply to the email you give.", c_time="We usually reply within 1–3 days.",
   f_name="Name", f_name_ph="What should we call you", f_email="Email for the reply", f_topic="Topic",
   topics=["Question", "Idea", "Found a bug", "Beta test", "Partnership"], f_app="App", apps_opts=["Vspomnit", "Just-for-fun games", "Other"],
-  f_msg="Message", f_msg_ph="Tell us more", send="Send", f_note="Your mail app will open with the letter ready.",
+  f_msg="Message", f_msg_ph="Tell us more", send="Send", sending="Sending…", f_note="By sending, you agree to the <a href=\"privacy/#site\">privacy policy</a>.",
+  f_ok="Thank you! We have your message and will reply to the email you gave.", f_limit="Too many messages today. Please try tomorrow or email us:", f_err="Couldn’t send it. Please email us:",
   title="Stone Flower Studio — apps we use ourselves", desc="Stone Flower Studio is a small studio making calm, reliable apps with care."),
 }
 
@@ -194,13 +197,15 @@ def home(lang):
 <section id="contact" data-sec="{idx['contact']}" class="block rv pre" style="padding-bottom:8px">
 <div style="display:flex;flex-wrap:wrap;gap:32px">
 <div style="flex:1 1 280px"><h2>{l['c_h']}</h2><p class="muted" style="margin:0 0 12px">{l['c_p']}</p><p class="muted" style="margin:0;font-size:14px">{l['c_time']}</p></div>
-<form class="contact" data-to="{{EMAIL}}" style="flex:999 1 480px;min-width:0">
+<form class="contact" data-to="{{EMAIL}}" data-endpoint="{CONTACT_URL}" data-lang="{lang}" data-sending="{l['sending']}" data-ok="{l['f_ok']}" data-limit="{l['f_limit']}" data-err="{l['f_err']}" style="flex:999 1 480px;min-width:0">
+<label class="hp" aria-hidden="true">Website<input name="website" type="text" tabindex="-1" autocomplete="off"></label>
 <label>{l['f_name']}<input name="name" type="text" placeholder="{l['f_name_ph']}" autocomplete="name"></label>
-<label>{l['f_email']}<input name="email" type="email" placeholder="you@example.com" autocomplete="email"></label>
+<label>{l['f_email']}<input name="email" type="email" placeholder="you@example.com" autocomplete="email" required></label>
 <label>{l['f_topic']}<select name="topic">{opts(l['topics'])}</select></label>
 <label>{l['f_app']}<select name="app">{opts(l['apps_opts'])}</select></label>
 <label class="full">{l['f_msg']}<textarea name="message" rows="5" placeholder="{l['f_msg_ph']}" required></textarea></label>
 <div class="full" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px"><button type="submit" class="btn acc">{l['send']}</button><span class="muted" style="font-size:13px">{l['f_note']}</span></div>
+<p class="full form-status" role="status" aria-live="polite" hidden></p>
 </form></div></section>
 </main>"""
     page(lang, "", l["title"], b, l["desc"], navs=navs, home=True)
@@ -280,7 +285,7 @@ page("en", "privacy", "Privacy policy — Vspomnit", """
 <li>Delete the app to delete all notes on the phone.</li><li>Ask us to delete server data: email us with the installation ID (Settings → Statistics). We’ll do it within 30 days.</li></ul>
 <h2>8. Permissions</h2><ul class="feat"><li>Microphone — only while you dictate or record audio.</li><li>Notifications, exact alarms and full-screen alarms — for reminders, including over the lock screen.</li><li>Start after reboot — to restore reminders.</li><li>Fingerprint — to open hidden notes.</li><li>Internet — for the items in section 4 only.</li><li>Installing apps — only in the version from our website, to install its updates; not in store versions.</li></ul>
 <h2>9. Children</h2><p>The app is not directed at children under 13, and we don’t knowingly collect their data.</p>
-<h2>10. Changes</h2><p>If this policy changes, we will update this page and the date above.</p>
+<h2 id="site">10. This website and the contact form</h2><p>The site has no ads, trackers or cookies. Your light or dark theme choice is kept only in your browser.</p><p>When you send the contact form, we receive your name, email, topic, app and message. They are stored on our server (Supabase, EU) for up to 12 months so we can reply, and the developer gets a Telegram notification with the topic and the first line. To limit spam we keep a one-way code made from your IP address and the date; it cannot be turned back into the address and is deleted after 2 days. The IP address itself is not stored. To have your message deleted, email us.</p><h2>11. Changes</h2><p>If this policy changes, we will update this page and the date above.</p>
 </main>""".replace("UPDATED_EN", UPDATED_EN), "Privacy policy of the Vspomnit app by Stone Flower Studio.")
 
 page("ru", "privacy", "Политика конфиденциальности — Вспомнить", """
@@ -307,8 +312,50 @@ page("ru", "privacy", "Политика конфиденциальности —
 <li>Удалить приложение — удалятся все заметки на телефоне.</li><li>Попросить удалить данные на сервере — напишите нам и укажите номер установки («Настройки → Статистика»). Удалим в течение 30 дней.</li></ul>
 <h2>8. Разрешения</h2><ul class="feat"><li>Микрофон — только пока вы диктуете или записываете аудио.</li><li>Уведомления, точные будильники и будильник на весь экран — для напоминаний, в том числе поверх экрана блокировки.</li><li>Запуск после перезагрузки — чтобы вернуть напоминания.</li><li>Отпечаток — чтобы открыть скрытые заметки.</li><li>Интернет — только для того, что перечислено в разделе 4.</li><li>Установка приложений — только в версии с нашего сайта, чтобы ставить её обновления; в версиях из магазинов этого разрешения нет.</li></ul>
 <h2>9. Дети</h2><p>Приложение не предназначено для детей младше 13 лет; мы сознательно не собираем их данные.</p>
-<h2>10. Изменения</h2><p>Если политика изменится, мы обновим эту страницу и дату выше.</p>
+<h2 id="site">10. Этот сайт и форма связи</h2><p>На сайте нет рекламы, трекеров и cookie. Выбор светлой или тёмной темы хранится только в вашем браузере.</p><p>Когда вы отправляете форму связи, мы получаем имя, почту, тему, приложение и текст сообщения. Они хранятся на нашем сервере (Supabase, ЕС) до 12 месяцев, чтобы мы могли ответить; разработчику приходит уведомление в Telegram с темой и первой строкой. Чтобы ограничить спам, мы храним необратимый код из вашего IP-адреса и даты — по нему нельзя восстановить адрес, он удаляется через 2 дня. Сам IP-адрес не хранится. Чтобы удалить своё сообщение, напишите нам на почту.</p><h2>11. Изменения</h2><p>Если политика изменится, мы обновим эту страницу и дату выше.</p>
 </main>""".replace("UPDATED_RU", UPDATED_RU), "Политика конфиденциальности приложения «Вспомнить» от Stone Flower Studio.")
+
+# ---------- ADMIN (кабинет Даника; вход по ссылке на почту, данные — только для адресов из public.admins) ----------
+os.makedirs(os.path.join(ROOT, "admin"), exist_ok=True)
+open(os.path.join(ROOT, "admin", "index.html"), "w", encoding="utf-8").write(f"""<!doctype html>
+<html lang="ru" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Кабинет — Stone Flower Studio</title><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<link rel="icon" href="../assets/favicon.png">
+{HEAD_JS}
+<link rel="stylesheet" href="../assets/site.css">
+<style>
+.cab{{max-width:860px;padding-top:32px;padding-bottom:40px}}
+.tabs{{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 12px}}
+.tabs button{{border:1px solid var(--line2);background:transparent;color:var(--muted);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}}
+.tabs button.on{{background:var(--text);color:var(--bg);border-color:var(--text)}}
+.tabs .n:not(:empty){{margin-left:6px;background:var(--amber);color:#0B0F0D;border-radius:999px;padding:0 7px;font-size:12px}}
+.msg{{margin:0 0 12px}}.msg.is-new{{border-color:var(--acc)}}
+.msg-head{{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}}.msg-pills .pill{{margin:0 6px 0 0;background:var(--slot);color:var(--soft)}}
+.msg-text{{white-space:pre-wrap;color:var(--text) !important;font-size:16px !important;margin:10px 0 14px !important}}
+.msg-acts{{display:flex;flex-wrap:wrap;gap:8px}}.btn.small{{padding:7px 14px;font-size:14px;border-radius:10px}}.btn.danger:hover{{border-color:var(--amber);color:var(--amber-text)}}
+.small{{font-size:13px}}.empty{{padding:24px 0}}
+#note{{padding:12px 16px;border-radius:12px;border:1px solid var(--amber);background:var(--bg2)}}
+.signin{{max-width:420px}}.signin input{{width:100%;background:var(--bg2);border:1px solid var(--field-line);border-radius:10px;padding:11px 12px;color:var(--text);margin:6px 0 12px}}
+</style></head><body>
+<header class="top"><div class="wrap"><a class="brand" href="../ru/"><img src="../assets/logo.svg" alt=""><span>Кабинет</span></a>
+<nav class="main"></nav><button type="button" class="theme-btn" aria-label="Сменить тему: светлая или тёмная">{SUN}{MOON}</button></div></header>
+<main class="wrap cab">
+<p id="note" role="alert" hidden></p>
+<section id="signin" class="signin" hidden><h1 style="font-size:32px">Вход в кабинет</h1>
+<p class="muted">Пришлём на почту ссылку для входа. Пароль не нужен.</p>
+<form id="signin-form"><label class="soft" for="email">Почта</label><input id="email" type="email" required autocomplete="email" value="{EMAIL}">
+<button type="submit" class="btn acc">Прислать ссылку</button></form></section>
+<section id="sent" hidden><h1 style="font-size:32px">Проверьте почту</h1><p class="muted">Ссылка для входа ушла на <b id="sent-to"></b>. Откройте её в этом же браузере.</p></section>
+<section id="denied" hidden><h1 style="font-size:32px">Нет доступа</h1><p class="muted">Эта почта не в списке администраторов.</p><button type="button" id="signout2" class="btn line">Выйти</button></section>
+<section id="cabinet" hidden>
+<div class="tabs"><button type="button" data-tab="site">С сайта<span class="n"></span></button><button type="button" data-tab="app">Из «Вспомнить»<span class="n"></span></button>
+<span style="flex:1"></span><button type="button" id="reload">Обновить</button><button type="button" id="signout">Выйти</button></div>
+<div class="tabs"><button type="button" data-filter="new">Новые</button><button type="button" data-filter="open">Не закрытые</button><button type="button" data-filter="all">Все</button></div>
+<div id="list"></div></section>
+</main>
+<script src="../assets/site.js"></script><script src="../assets/admin.js"></script>
+</body></html>
+""")
 
 open(os.path.join(ROOT, ".nojekyll"), "w").close()
 open(os.path.join(ROOT, "404.html"), "w", encoding="utf-8").write(
