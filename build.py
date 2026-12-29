@@ -225,7 +225,8 @@ page("en", "vspomnit", "Vspomnit — voice notes that remember", """
 <li><b>Your notes stay on your phone.</b> No account, no cloud. Backups are files you keep yourself.</li>
 <li><b>PRO (coming):</b> smart actions — shorten, tidy up, add punctuation — always with one-tap undo.</li></ul>
 <h2>Status</h2><p>Vspomnit is in a closed beta. It will appear in app stores soon.</p>
-<p><a href="../privacy/">Privacy policy</a> · <a href="../support/">Support</a></p></main>""",
+<p><a href="privacy/">Privacy policy for the free version on RuStore and Google Play</a></p>
+<p><a href="../privacy/">Privacy policy for the test version and website</a> · <a href="../support/">Support</a></p></main>""",
      "Vspomnit — voice notes and reminders that remember for you.")
 
 page("ru", "vspomnit", "Вспомнить — заметки голосом, которые помнят за вас", """
@@ -239,7 +240,8 @@ page("ru", "vspomnit", "Вспомнить — заметки голосом, к
 <li><b>Заметки остаются на телефоне.</b> Без аккаунта и облака. Резервная копия — файл, который храните вы.</li>
 <li><b>PRO (скоро):</b> умные действия — сократить, причесать, расставить знаки — всегда с отменой в одно касание.</li></ul>
 <h2>Статус</h2><p>Сейчас «Вспомнить» в закрытой бета-версии. Скоро появится в магазинах приложений.</p>
-<p><a href="../privacy/">Политика конфиденциальности</a> · <a href="../support/">Поддержка</a></p></main>""",
+<p><a href="privacy/">Политика конфиденциальности бесплатной версии для RuStore и Google Play</a></p>
+<p><a href="../privacy/">Политика для тестовой версии и сайта</a> · <a href="../support/">Поддержка</a></p></main>""",
      "Вспомнить — заметки голосом и напоминания, которые помнят за вас.")
 
 # ---------- SUPPORT ----------
@@ -264,6 +266,7 @@ page("ru", "support", "Поддержка — Stone Flower Studio", """
 # ---------- PRIVACY ----------
 page("en", "privacy", "Privacy policy — Vspomnit", """
 <main class="wrap doc"><h1>Privacy policy</h1><p class="muted">Vspomnit app · Stone Flower Studio · updated UPDATED_EN</p>
+<p>For the free version of Vspomnit on RuStore and Google Play, see the <a href="../vspomnit/privacy/">app privacy policy</a>. The terms below cover the test version and this website.</p>
 <p>We built Vspomnit so that your notes stay yours. This policy explains, in plain words, what the app keeps on your phone, what it sends to us, and why.</p>
 <h2>1. Who we are</h2><p>Stone Flower Studio is an independent developer. Contact: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>2. Your notes stay on your phone</h2><ul class="feat">
@@ -290,6 +293,7 @@ page("en", "privacy", "Privacy policy — Vspomnit", """
 
 page("ru", "privacy", "Политика конфиденциальности — Вспомнить", """
 <main class="wrap doc"><h1>Политика конфиденциальности</h1><p class="muted">Приложение «Вспомнить» · Stone Flower Studio · обновлено UPDATED_RU</p>
+<p>Для бесплатной версии «Вспомнить» из RuStore и Google Play действует <a href="../vspomnit/privacy/">отдельная политика конфиденциальности</a>. Ниже приведены условия для тестовой версии и сайта.</p>
 <p>Мы делали «Вспомнить» так, чтобы ваши заметки оставались вашими. Здесь простыми словами написано, что приложение хранит на телефоне, что отправляет нам и зачем.</p>
 <h2>1. Кто мы</h2><p>Stone Flower Studio — независимый разработчик. Связь: <a href="mailto:{EMAIL}">{EMAIL}</a>.</p>
 <h2>2. Заметки остаются на телефоне</h2><ul class="feat">
